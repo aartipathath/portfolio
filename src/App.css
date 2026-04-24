@@ -1,38 +1,117 @@
-.App {
-  text-align: center;
+:root {
+  --bg: #020617;
+  --card: rgba(15, 23, 42, 0.6);
+  --border: rgba(148, 163, 184, 0.2);
+  --text: #e2e8f0;
+  --accent: #38bdf8;
+  --accent2: #a78bfa;
 }
 
-.App-logo {
-  height: 40vmin;
-  pointer-events: none;
+/* Global */
+body {
+  margin: 0;
+  font-family: 'Poppins', sans-serif;
+  background: radial-gradient(circle at top, #0f172a, #020617);
+  color: var(--text);
 }
 
-@media (prefers-reduced-motion: no-preference) {
-  .App-logo {
-    animation: App-logo-spin infinite 20s linear;
-  }
-}
-
-.App-header {
-  background-color: #282c34;
-  min-height: 100vh;
+/* Navbar */
+nav {
+  backdrop-filter: blur(10px);
+  background: rgba(2, 6, 23, 0.6);
+  border-bottom: 1px solid var(--border);
+  padding: 15px;
   display: flex;
-  flex-direction: column;
-  align-items: center;
   justify-content: center;
-  font-size: calc(10px + 2vmin);
-  color: white;
+  gap: 30px;
 }
 
-.App-link {
-  color: #61dafb;
+nav a {
+  color: var(--text);
+  text-decoration: none;
+  position: relative;
+  font-weight: 500;
 }
 
-@keyframes App-logo-spin {
-  from {
-    transform: rotate(0deg);
-  }
-  to {
-    transform: rotate(360deg);
-  }
+nav a::after {
+  content: "";
+  position: absolute;
+  width: 0%;
+  height: 2px;
+  background: var(--accent);
+  left: 0;
+  bottom: -5px;
+  transition: 0.3s;
+}
+
+nav a:hover::after,
+nav a.active::after {
+  width: 100%;
+}
+
+/* Layout */
+.container {
+  max-width: 900px;
+  margin: auto;
+  padding: 30px 20px;
+}
+
+/* Card (Glass effect) */
+.card {
+  background: var(--card);
+  border: 1px solid var(--border);
+  backdrop-filter: blur(15px);
+  padding: 25px;
+  margin: 25px 0;
+  border-radius: 16px;
+  transition: 0.3s ease;
+}
+
+.card:hover {
+  transform: translateY(-5px) scale(1.01);
+  border-color: var(--accent);
+}
+
+/* Headings */
+h1 {
+  font-size: 2.2rem;
+  background: linear-gradient(90deg, var(--accent), var(--accent2));
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+h2 {
+  margin-bottom: 10px;
+}
+
+/* Profile Image */
+.profile-img {
+  width: 140px;
+  border-radius: 50%;
+  margin-top: 10px;
+  border: 3px solid var(--accent);
+  box-shadow: 0 0 20px rgba(56, 189, 248, 0.4);
+}
+
+/* Links */
+a {
+  color: var(--accent);
+}
+
+a:hover {
+  color: var(--accent2);
+}
+
+/* Button style (optional) */
+.button {
+  display: inline-block;
+  padding: 8px 15px;
+  border-radius: 8px;
+  border: 1px solid var(--accent);
+  transition: 0.3s;
+}
+
+.button:hover {
+  background: var(--accent);
+  color: black;
 }
